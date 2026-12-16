@@ -6,6 +6,7 @@ EXTRA_DIST =					\
 	ar-ar-g1.yaml				\
 	ar-ar-g1_harness.yaml			\
 	ar-ar-g2.yaml				\
+	ar-my-g1.yaml				\
 	ba.yaml					\
 	bel.yaml				\
 	bg.yaml					\

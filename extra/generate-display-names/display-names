@@ -7,6 +7,7 @@
 * ../../tables/ar.tbl                               Arabic, uncontracted                                         Arabic uncontracted braille
 * ../../tables/ar-ar-g2.ctb                         Arabic, contracted                                           Arabic contracted braille
 * ../../tables/ar-ar-comp8.utb                      Arabic, computer                                             Arabic computer braille
+  ../../tables/ar-my-g1.ctb                         Arabic, Malaysia, contracted                                 Arabic contracted braille as used in Malaysia (ABSM)
 * ../../tables/as.tbl                               Assamese                                                     Assamese braille
 * ../../tables/awa.tbl                              Awadhi                                                       Awadhi braille
 * ../../tables/ba.utb                               Bashkir                                                      Bashkir braille

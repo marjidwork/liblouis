@@ -12,6 +12,7 @@ table_files = \
 	ar-ar-g1.utb \
 	ar-ar-g2.ctb \
 	ar-ar-math.uti \
+	ar-my-g1.ctb \
 	ar.tbl \
 	as-in-g1.utb \
 	as.tbl \

@@ -1,0 +1,108 @@
+# Copyright © 2026 Abdul Majid <marjid90.work@gmail.com>
+#
+# Copying and distribution of this file, with or without modification,
+# are permitted in any medium without royalty provided the copyright
+# notice and this notice are preserved.  This file is offered as-is,
+# without any warranty.
+
+display: unicode.dis
+table:
+  language: ar
+  region: ar-MY
+  grade: 1
+  __assert-match: ar-my-g1.ctb
+
+flags: {testmode: bothDirections}
+tests:
+  # Arabic letters (ABSM)
+  - - "ء آ أ ؤ إ ئ ا ب ة ت ث ج ح خ د ذ ر ز س ش ص ض ط ظ ع غ ف ق ك ل م ن ه و ى ي"
+    - "⠄⠀⠜⠀⠌⠀⠳⠀⠨⠀⠽⠀⠁⠀⠃⠀⠡⠀⠞⠀⠹⠀⠚⠀⠱⠀⠭⠀⠙⠀⠮⠀⠗⠀⠵⠀⠎⠀⠩⠀⠯⠀⠫⠀⠾⠀⠿⠀⠷⠀⠣⠀⠋⠀⠟⠀⠅⠀⠇⠀⠍⠀⠝⠀⠓⠀⠺⠀⠕⠀⠊"
+
+  # Lam-Alef is represented as two separate cells (123-1) in ABSM
+  - - "لا"
+    - "⠇⠁"
+  - - "السلام عليكم"
+    - "⠁⠇⠎⠇⠁⠍⠀⠷⠇⠊⠅⠍"
+
+  # Arabic diacritics (Harakat)
+  - - "كَ كِ كُ كْ كً كٌ كٍ"
+    - "⠅⠂⠀⠅⠑⠀⠅⠥⠀⠅⠒⠀⠅⠆⠀⠅⠢⠀⠅⠔"
+
+  # Shadda (dot 6 precedes the consonant; shadda + harakah order)
+  - - "بَّ"
+    - "⠠⠃⠂"
+    - xfail: {backward: "normalized to shadda before fathah (U+0651 U+064E)"}
+  - - "بَّ"
+    - "⠠⠃⠂"
+  - - "ظّ"
+    - "⠠⠿"
+  - - "لّ"
+    - "⠠⠇"
+
+  # Arabic punctuation & Arabic-Indic digits
+  - - "مرحبا، كيف حالك"
+    - "⠍⠗⠱⠃⠁⠐⠀⠅⠊⠋⠀⠱⠁⠇⠅"
+  - - "٠ ١ ٢ ٣ ٤ ٥ ٦ ٧ ٨ ٩"
+    - "⠼⠚⠀⠼⠁⠀⠼⠃⠀⠼⠉⠀⠼⠙⠀⠼⠑⠀⠼⠋⠀⠼⠛⠀⠼⠓⠀⠼⠊"
+  - - "١٢٣٤٥٦٧٨٩٠"
+    - "⠼⠁⠃⠉⠙⠑⠋⠛⠓⠊⠚"
+
+  # Bidirectional Quranic Rasm Uthmani & Waqf signs
+  - - "\u0670 \u06DF \u06E0 \u0653 \u06E2 \u06E5 \u06E6"
+    - "⠈⠀⠉⠀⠏⠀⠪⠀⠰⠀⠬⠀⠘"
+  - - "\u08F0 \u08F2 \u08F1"
+    - "⠦⠀⠴⠀⠲"
+  - - "\u06D6 \u06D7 \u06D8 \u06DA \u06DB \u06DE \u06E9 \u06DC \u06EA"
+    - "⠤⠯⠇⠕⠀⠤⠟⠇⠕⠀⠤⠍⠀⠤⠚⠀⠖⠀⠒⠒⠀⠶⠎⠚⠙⠡⠶⠀⠶⠎⠅⠞⠡⠶⠀⠻"
+  - - "قَالُوا۟"
+    - "⠟⠂⠁⠇⠥⠺⠁⠉"
+  - - "أَنَا۠"
+    - "⠌⠂⠝⠂⠁⠏"
+
+flags: {testmode: forward}
+tests:
+  # Rasm Uthmani alternate/contextual marks (noback)
+  - - "\u0671 \u06E1 \u06E4 \u0654 \u0655 \u06ED \u0657 \u0656 \u065E \u06EB \u06EC"
+    - "⠁⠀⠒⠀⠪⠀⠄⠀⠨⠀⠰⠀⠦⠀⠴⠀⠲⠀⠻⠀⠜"
+
+  # Harakah + Shadda normalization (fathah/kasrah/dammah before shadda)
+  - - "\u0628\u064E\u0651"
+    - "⠠⠃⠂"
+  - - "\u0671\u0651"
+    - "⠠⠁"
+  - - "\u0649\u0651"
+    - "⠠⠕"
+
+  # Hamza & Madd normalization and omitted Quranic marks
+  - - "\u0623\u0653"
+    - "⠄⠂⠁"
+  - - "\u0640\u0654"
+    - "⠄"
+  - - "\u0648\u0654"
+    - "⠳"
+  - - "\u0627\u0654"
+    - "⠌"
+  - - "\u064A\u0654"
+    - "⠽"
+  - - "\u0649\u0654"
+    - "⠽"
+  - - "\u0635\u06DC"
+    - "⠯"
+  - - "\u0640\u06D9\u06DD\u06E3\u06E7\u06E8"
+    - ""
+
+  # Full Quranic Rasm Uthmani words
+  - - "بِسۡمِ"
+    - "⠃⠑⠎⠒⠍⠑"
+  - - "ٱلْحَمْدُ"
+    - "⠁⠇⠒⠱⠂⠍⠒⠙⠥"
+  - - "ٱلظَّٰلِمِينَ"
+    - "⠁⠇⠠⠿⠂⠈⠇⠑⠍⠑⠊⠝⠂"
+
+  # Mixed Latin / Malay text and UEB punctuation & digits (forward only)
+  - - "ABSM 2026"
+    - "⠠⠠⠁⠃⠎⠍⠀⠼⠃⠚⠃⠋"
+  - - "Surah Al-Fatihah, Ayat 1-7."
+    - "⠠⠎⠥⠗⠁⠓⠀⠠⠁⠇⠤⠠⠋⠁⠞⠊⠓⠁⠓⠂⠀⠠⠁⠽⠁⠞⠀⠼⠁⠤⠼⠛⠲"
+  - - "السَّلَامُ (Al-Salam)!"
+    - "⠁⠇⠠⠎⠂⠇⠂⠁⠍⠥⠀⠐⠣⠠⠁⠇⠤⠠⠎⠁⠇⠁⠍⠐⠜⠖"
